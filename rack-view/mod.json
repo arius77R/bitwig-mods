@@ -1,0 +1,835 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "rack-view",
+    "name": "Interface: Rack View",
+    "area": "Interface",
+    "author": "MariusR",
+    "version": "0.3.0-dev.1",
+    "description": "A rack for Bitwig Studio inspired by Reason's Rack view. Every track gets its own row with its full device chain, and device editors (EDV) open right under their track.",
+    "documentation": "readme"
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "requires": [
+    {
+      "id": "panel-management-framework",
+      "min_version": "0.3.0-dev.8"
+    },
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "1.0.0"
+    },
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    }
+  ],
+  "resources": {
+    "rack_icon": {
+      "kind": "file",
+      "path": "rack_small.svg",
+      "media_type": "image/svg+xml"
+    },
+    "rack_row_icon": {
+      "kind": "file",
+      "path": "rack_small.svg",
+      "media_type": "image/svg+xml"
+    },
+    "window_arranger_icon": {
+      "kind": "file",
+      "path": "window_arranger.svg",
+      "media_type": "image/svg+xml"
+    },
+    "window_rack_icon": {
+      "kind": "file",
+      "path": "window_rack.svg",
+      "media_type": "image/svg+xml"
+    },
+    "dock_rack_icon": {
+      "kind": "file",
+      "path": "dock_rack.svg",
+      "media_type": "image/svg+xml"
+    },
+    "undock_rack_icon": {
+      "kind": "file",
+      "path": "undock_rack.svg",
+      "media_type": "image/svg+xml"
+    },
+    "window_both_icon": {
+      "kind": "file",
+      "path": "window_both.svg",
+      "media_type": "image/svg+xml"
+    },
+    "readme": {
+      "kind": "file",
+      "path": "README.md",
+      "media_type": "text/markdown"
+    },
+    "settings": {
+      "kind": "directory",
+      "path": "settings",
+      "persistence": "preserve"
+    },
+    "view_icon": {
+      "kind": "file",
+      "path": "settings/view-icon.svg",
+      "media_type": "image/svg+xml"
+    }
+  },
+  "registrations": [
+    {
+      "id": "panels",
+      "consumer": "panel-management-framework",
+      "descriptor": "panels.properties",
+      "jar": "helper.jar"
+    },
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    },
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "targets": {
+    "aYE.MRY": {
+      "kind": "method",
+      "owner": "aYE",
+      "name": "MRY",
+      "descriptor": "(LaYz;ILcom/bitwig/ramona/core/oDc;)V"
+    },
+    "aYz.FzB": {
+      "kind": "method",
+      "owner": "aYz",
+      "name": "FzB",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/RYd;)V"
+    },
+    "aYE.Hnt": {
+      "kind": "method",
+      "owner": "aYE",
+      "name": "Hnt",
+      "descriptor": "(LaYz;ILcom/bitwig/ramona/core/oDc;)V"
+    },
+    "aYz.IwV": {
+      "kind": "method",
+      "owner": "aYz",
+      "name": "IwV",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/RYd;)V"
+    },
+    "btO.cfM": {
+      "kind": "method",
+      "owner": "btO",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/kWY;LaYp;)LbtO;"
+    },
+    "com.bitwig.flt.app.TL.cfM": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/app/TL",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/flt/document/core/master/device/AxS;)V"
+    },
+    "aPN.cfM": {
+      "kind": "method",
+      "owner": "aPN",
+      "name": "cfM",
+      "descriptor": "(Ldve;LdoF;)V"
+    },
+    "com.bitwig.flt.app.TL.Wbp": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/app/TL",
+      "name": "Wbp",
+      "descriptor": "()V"
+    },
+    "com.bitwig.flt.app.TL.VLx": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/app/TL",
+      "name": "VLx",
+      "descriptor": "()V"
+    },
+    "ajF.Hnt": {
+      "kind": "method",
+      "owner": "ajF",
+      "name": "Hnt",
+      "descriptor": "(LdWb;LaBW;)V"
+    },
+    "aCf.MRY": {
+      "kind": "method",
+      "owner": "aCf",
+      "name": "MRY",
+      "descriptor": "(LaBW;LaCp;Z)V"
+    },
+    "dWb.HL": {
+      "kind": "method",
+      "owner": "dWb",
+      "name": "HL",
+      "descriptor": "(Ldve;)V"
+    },
+    "akQ.Hnt": {
+      "kind": "method",
+      "owner": "akQ",
+      "name": "Hnt",
+      "descriptor": "(LdWb;LaBW;)V"
+    },
+    "aYF.MRY": {
+      "kind": "method",
+      "owner": "aYF",
+      "name": "MRY",
+      "descriptor": "(LdoH;)Ldsg;"
+    },
+    "doH.MRY": {
+      "kind": "method",
+      "owner": "doH",
+      "name": "MRY",
+      "descriptor": "(LdWb;)V"
+    },
+    "dve.ucQ": {
+      "kind": "method",
+      "owner": "dve",
+      "name": "ucQ",
+      "descriptor": "(DDLeoW;)LdKW;"
+    },
+    "dve.cfM": {
+      "kind": "method",
+      "owner": "dve",
+      "name": "cfM",
+      "descriptor": "(LdKW;DDLeoW;)V"
+    },
+    "aDo.Hnt": {
+      "kind": "method",
+      "owner": "aDo",
+      "name": "Hnt",
+      "descriptor": "(LdWb;)V"
+    },
+    "dve.TMF": {
+      "kind": "method",
+      "owner": "dve",
+      "name": "TMF",
+      "descriptor": "(Ljava/lang/Class;)Ljava/lang/Object;"
+    },
+    "aXu.cfM": {
+      "kind": "method",
+      "owner": "aXu",
+      "name": "cfM",
+      "descriptor": "(Ldve;LaXK;ZZ)V"
+    },
+    "aXu.cfM-2": {
+      "kind": "method",
+      "owner": "aXu",
+      "name": "cfM",
+      "descriptor": "(LaCp;LaXK;ZZ)V"
+    },
+    "aXu.cfM-3": {
+      "kind": "method",
+      "owner": "aXu",
+      "name": "cfM",
+      "descriptor": "(LduG;LaXK;ZZ)V"
+    },
+    "aXu.cfM-4": {
+      "kind": "method",
+      "owner": "aXu",
+      "name": "cfM",
+      "descriptor": "(LduG;)V"
+    },
+    "aYF": {
+      "kind": "class",
+      "class": "aYF"
+    },
+    "aBW.uYs": {
+      "kind": "field",
+      "owner": "aBW",
+      "name": "uYs",
+      "descriptor": "LaCp;"
+    },
+    "aCU.MIO": {
+      "kind": "field",
+      "owner": "aCU",
+      "name": "MIO",
+      "descriptor": "LakZ;"
+    },
+    "aCU.hbP": {
+      "kind": "field",
+      "owner": "aCU",
+      "name": "hbP",
+      "descriptor": "Ljava/util/List;"
+    },
+    "aCU.tp2": {
+      "kind": "field",
+      "owner": "aCU",
+      "name": "tp2",
+      "descriptor": "Ljava/util/List;"
+    },
+    "aPN.IwV": {
+      "kind": "field",
+      "owner": "aPN",
+      "name": "IwV",
+      "descriptor": "LR1Z;"
+    },
+    "aXu.TMF": {
+      "kind": "field",
+      "owner": "aXu",
+      "name": "TMF",
+      "descriptor": "LOJI;"
+    },
+    "aYF.Hnt": {
+      "kind": "field",
+      "owner": "aYF",
+      "name": "Hnt",
+      "descriptor": "Ljava/util/Map;"
+    },
+    "com.bitwig.flt.app.TL.fFs": {
+      "kind": "field",
+      "owner": "com/bitwig/flt/app/TL",
+      "name": "fFs",
+      "descriptor": "Ljava/util/List;"
+    },
+    "com.bitwig.flt.widget.core.device.TIh.TtY": {
+      "kind": "field",
+      "owner": "com/bitwig/flt/widget/core/device/TIh",
+      "name": "TtY",
+      "descriptor": "LdAd;"
+    },
+    "com.bitwig.flt.widget.core.device.g2L.wGc": {
+      "kind": "field",
+      "owner": "com/bitwig/flt/widget/core/device/g2L",
+      "name": "wGc",
+      "descriptor": "LdAd;"
+    },
+    "dmZ.IwV": {
+      "kind": "field",
+      "owner": "dmZ",
+      "name": "IwV",
+      "descriptor": "Ljava/lang/String;"
+    },
+    "duG.UZr": {
+      "kind": "field",
+      "owner": "duG",
+      "name": "UZr",
+      "descriptor": "Lcom/bitwig/windowing_system/TopLevelWindowHandle;"
+    },
+    "dvW.rLP": {
+      "kind": "field",
+      "owner": "dvW",
+      "name": "rLP",
+      "descriptor": "Ljava/util/List;"
+    },
+    "aBW.Coi": {
+      "kind": "method",
+      "owner": "aBW",
+      "name": "Coi",
+      "descriptor": "()LdmQ;"
+    },
+    "aBW.tSS": {
+      "kind": "method",
+      "owner": "aBW",
+      "name": "tSS",
+      "descriptor": "()LdmQ;"
+    },
+    "aBW.wZs": {
+      "kind": "method",
+      "owner": "aBW",
+      "name": "wZs",
+      "descriptor": "()LdmQ;"
+    },
+    "aCf.MYI": {
+      "kind": "method",
+      "owner": "aCf",
+      "name": "MYI",
+      "descriptor": "()LegY;"
+    },
+    "akG.UNj": {
+      "kind": "method",
+      "owner": "akG",
+      "name": "UNj",
+      "descriptor": "(Ljava/lang/String;)V"
+    },
+    "aln.Hnt": {
+      "kind": "method",
+      "owner": "aln",
+      "name": "Hnt",
+      "descriptor": "()Lakw;"
+    },
+    "btF.init": {
+      "kind": "method",
+      "owner": "btF",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "com.bitwig.flt.widget.core.device.MVg.Scv": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/device/MVg",
+      "name": "Scv",
+      "descriptor": "()LAQw;"
+    },
+    "com.bitwig.flt.widget.core.device.QWa.init": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/device/QWa",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "com.bitwig.flt.widget.core.device.g2L.init": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/device/g2L",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "com.bitwig.flt.widget.core.device.g2L.cfM": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/device/g2L",
+      "name": "cfM",
+      "descriptor": "(LdJH;)V"
+    },
+    "dTc.cfM": {
+      "kind": "method",
+      "owner": "dTc",
+      "name": "cfM",
+      "descriptor": "(LdSX;)V"
+    },
+    "dWb.init": {
+      "kind": "method",
+      "owner": "dWb",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dWb.iG_": {
+      "kind": "method",
+      "owner": "dWb",
+      "name": "iG_",
+      "descriptor": "()Lcom/bitwig/base/geom/SYo;"
+    },
+    "dWb.iH_": {
+      "kind": "method",
+      "owner": "dWb",
+      "name": "iH_",
+      "descriptor": "()Lcom/bitwig/base/geom/SYo;"
+    },
+    "dWb.mK_": {
+      "kind": "method",
+      "owner": "dWb",
+      "name": "mK_",
+      "descriptor": "()Lcom/bitwig/base/geom/SYo;"
+    },
+    "dWb.ni_": {
+      "kind": "method",
+      "owner": "dWb",
+      "name": "ni_",
+      "descriptor": "()Lcom/bitwig/base/geom/SYo;"
+    },
+    "dnF.init": {
+      "kind": "method",
+      "owner": "dnF",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "doH.MRY-2": {
+      "kind": "method",
+      "owner": "doH",
+      "name": "MRY",
+      "descriptor": "(Ldwh;)V"
+    },
+    "doH.cfM": {
+      "kind": "method",
+      "owner": "doH",
+      "name": "cfM",
+      "descriptor": "(Ldwh;)V"
+    },
+    "doH.iA_": {
+      "kind": "method",
+      "owner": "doH",
+      "name": "iA_",
+      "descriptor": "()V"
+    },
+    "doH.iz_": {
+      "kind": "method",
+      "owner": "doH",
+      "name": "iz_",
+      "descriptor": "()V"
+    },
+    "doH.lw_": {
+      "kind": "method",
+      "owner": "doH",
+      "name": "lw_",
+      "descriptor": "()Ldwf;"
+    },
+    "drX.init": {
+      "kind": "method",
+      "owner": "drX",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dtX.init": {
+      "kind": "method",
+      "owner": "dtX",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "duY.qoU": {
+      "kind": "method",
+      "owner": "duY",
+      "name": "qoU",
+      "descriptor": "(Ljava/lang/String;)V"
+    },
+    "dvb.init": {
+      "kind": "method",
+      "owner": "dvb",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dve.MRY": {
+      "kind": "method",
+      "owner": "dve",
+      "name": "MRY",
+      "descriptor": "(LeoX;DDLeoW;I)LdrX;"
+    },
+    "dve.cfM-2": {
+      "kind": "method",
+      "owner": "dve",
+      "name": "cfM",
+      "descriptor": "(LeoX;DDLeoW;I)LdrX;"
+    },
+    "dve.mK_": {
+      "kind": "method",
+      "owner": "dve",
+      "name": "mK_",
+      "descriptor": "()Lcom/bitwig/base/geom/SYo;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "device-panel-track",
+      "target": "aYE.MRY",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "aYz.FzB",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "deviceTrack",
+        "descriptor": "(LaYz;Lcom/bitwig/flt/document/core/iface/RYd;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "device-panel-track-bind",
+      "target": "aYE.Hnt",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "aYz.IwV",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "deviceTrackBind",
+        "descriptor": "(LaYz;Lcom/bitwig/flt/document/core/iface/RYd;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "arranger-track-headers",
+      "target": "btO.cfM",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "arrangerHeaders",
+        "descriptor": "(LaYp;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "expanded-view-place",
+      "target": "com.bitwig.flt.app.TL.cfM",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "aPN.cfM",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "expandedView",
+        "descriptor": "(LaPN;Ldve;LdoF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "rack-display-profile",
+      "target": "com.bitwig.flt.app.TL.Wbp",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "com.bitwig.flt.app.TL.VLx",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "displayProfiles",
+        "descriptor": "(Lcom/bitwig/flt/app/TL;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "rack-profile-switch-button",
+      "target": "ajF.Hnt",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "panelButton",
+        "descriptor": "(LajF;LdWb;LaBW;)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "rack-toolbar-window",
+      "target": "aCf.MRY",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "toolbarWindow",
+        "descriptor": "(LaCf;LaBW;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "rack-toolbar-buttons",
+      "target": "aCf.MRY",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dWb.HL",
+        "occurrence": 3
+      },
+      "bridge": {
+        "method": "toolbarButtons",
+        "descriptor": "(LdWb;Ldve;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "rack-row-button",
+      "target": "ajF.Hnt",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "rowButton",
+        "descriptor": "(LajF;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "rack-side-button-panel",
+      "target": "akQ.Hnt",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "sideButtonPanel",
+        "descriptor": "(LakQ;LaBW;)V",
+        "args": [
+          "this",
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "rack-side-button-add",
+      "target": "akQ.Hnt",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dWb.HL",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "sideButtonAdd",
+        "descriptor": "(LdWb;Ldve;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "docked-rack-button",
+      "target": "aYF.MRY",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "doH.MRY",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "dockedButtons",
+        "descriptor": "(LdoH;LdWb;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "rack-menu-at-point",
+      "target": "dve.ucQ",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dve.cfM",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "menuAtPoint",
+        "descriptor": "(Ldve;LdKW;DDLeoW;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "rack-menu-target",
+      "target": "dve.ucQ",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "menuTarget",
+        "descriptor": "(Ldve;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "floating-rack-button",
+      "target": "aDo.Hnt",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "floatingButtons",
+        "descriptor": "(LaDo;LdWb;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "rack-window-project-look",
+      "target": "dve.TMF",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "projectLook",
+        "descriptor": "(Ldve;Ljava/lang/Class;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "rack-window-project",
+      "target": "dve.TMF",
+      "transform": "WRAP_OBJECT_RETURN",
+      "bridge": {
+        "method": "projectFound",
+        "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+        "args": []
+      }
+    },
+    {
+      "id": "rack-window-browser-anchor",
+      "target": "aXu.cfM",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "browserAnchor",
+        "descriptor": "(Ldve;)V",
+        "args": [
+          "arg0"
+        ]
+      }
+    },
+    {
+      "id": "rack-window-browser-move",
+      "target": "aXu.cfM-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "aXu.cfM-3",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "browserMove",
+        "descriptor": "(LaXu;LduG;LaXK;ZZ)V",
+        "args": []
+      }
+    },
+    {
+      "id": "rack-window-browser-show",
+      "target": "aXu.cfM-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "aXu.cfM-4",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "browserShow",
+        "descriptor": "(LaXu;LduG;)V",
+        "args": []
+      }
+    }
+  ],
+  "helper": {
+    "jar": "helper.jar",
+    "class": "pl.verticalrack.RackHooks"
+  },
+  "opens": [
+    "aBW.Coi",
+    "aBW.tSS",
+    "aBW.uYs",
+    "aBW.wZs",
+    "aCU.MIO",
+    "aCU.hbP",
+    "aCU.tp2",
+    "aCf.MYI",
+    "aPN.IwV",
+    "aXu.TMF",
+    "aXu.cfM-3",
+    "aXu.cfM-4",
+    "aYF",
+    "aYF.Hnt",
+    "akG.UNj",
+    "aln.Hnt",
+    "btF.init",
+    "com.bitwig.flt.app.TL.VLx",
+    "com.bitwig.flt.app.TL.fFs",
+    "com.bitwig.flt.widget.core.device.MVg.Scv",
+    "com.bitwig.flt.widget.core.device.QWa.init",
+    "com.bitwig.flt.widget.core.device.TIh.TtY",
+    "com.bitwig.flt.widget.core.device.g2L.cfM",
+    "com.bitwig.flt.widget.core.device.g2L.init",
+    "com.bitwig.flt.widget.core.device.g2L.wGc",
+    "dTc.cfM",
+    "dWb.iG_",
+    "dWb.iH_",
+    "dWb.init",
+    "dWb.mK_",
+    "dWb.ni_",
+    "dmZ.IwV",
+    "dnF.init",
+    "doH.MRY-2",
+    "doH.cfM",
+    "doH.iA_",
+    "doH.iz_",
+    "doH.lw_",
+    "drX.init",
+    "dtX.init",
+    "duG.UZr",
+    "duY.qoU",
+    "dvW.rLP",
+    "dvb.init",
+    "dve.MRY",
+    "dve.cfM",
+    "dve.cfM-2",
+    "dve.mK_"
+  ]
+}
