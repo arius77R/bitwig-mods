@@ -1,5 +1,7 @@
 {
+  "preview": "images/rack-column.png",
   "links": [
+    { "label": "Instrukcja", "url": "README.md" },
     { "label": "Discord", "url": "https://discord.com/channels/121395249003233280/1577418893008445521" }
   ]
 }
